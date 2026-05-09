@@ -1,0 +1,12 @@
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\bin\Debug\net10.0\AspireApp1.ServiceDefaults.deps.json
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\bin\Debug\net10.0\AspireApp1.ServiceDefaults.dll
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\bin\Debug\net10.0\AspireApp1.ServiceDefaults.pdb
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\AspireApp1.ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\AspireApp1.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\AspireApp1.ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\AspireApp1.ServiceDefaults.AssemblyInfo.cs
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\AspireApp1.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\AspireApp1.ServiceDefaults.dll
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\refint\AspireApp1.ServiceDefaults.dll
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\AspireApp1.ServiceDefaults.pdb
+C:\Users\hk768\source\repos\AspireApp1\AspireApp1.ServiceDefaults\obj\Debug\net10.0\ref\AspireApp1.ServiceDefaults.dll

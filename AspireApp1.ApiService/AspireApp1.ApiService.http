@@ -1,0 +1,37 @@
+@ApiService_HostAddress = http://localhost:5372
+
+### Get weather forecast
+GET {{ApiService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### Get exchange rate: 1 USD to INR
+GET {{ApiService_HostAddress}}/exchangerate/USD/INR
+Accept: application/json
+
+###
+
+### Get exchange rate: 1 EUR to INR
+GET {{ApiService_HostAddress}}/exchangerate/EUR/INR
+Accept: application/json
+
+###
+
+### Convert 100 USD to INR
+GET {{ApiService_HostAddress}}/exchangerate/USD/INR/100
+Accept: application/json
+
+###
+
+### Convert 500 USD to EUR
+GET {{ApiService_HostAddress}}/exchangerate/USD/EUR/500
+Accept: application/json
+
+###
+
+### Convert 1000 INR to USD
+GET {{ApiService_HostAddress}}/exchangerate/INR/USD/1000
+Accept: application/json
+
+###

@@ -1,0 +1,108 @@
+@page "/conversion"
+@rendermode InteractiveServer
+@inject ConversionApiClient ConversionApi
+
+<PageTitle>Currency Conversion</PageTitle>
+
+<h1>Currency Conversion</h1>
+
+<p>This component demonstrates showing data from the backend API.</p>
+
+<div class="row mb-3">
+    <div class="col-md-3">
+        <label for="amount" class="form-label">Amount</label>
+        <input type="number" id="amount" class="form-control" @bind="Amount" />
+    </div>
+    <div class="col-md-3">
+        <label for="fromCurrency" class="form-label">From</label>
+        <select id="fromCurrency" class="form-select" @bind="FromCurrency">
+            @if (Currencies != null)
+            {
+                @foreach (var currency in Currencies)
+                {
+                    <option value="@currency.Key">@currency.Key - @currency.Value</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="toCurrency" class="form-label">To</label>
+        <select id="toCurrency" class="form-select" @bind="ToCurrency">
+            @if (Currencies != null)
+            {
+                @foreach (var currency in Currencies)
+                {
+                    <option value="@currency.Key">@currency.Key - @currency.Value</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button class="btn btn-primary" @onclick="Convert">Convert</button>
+    </div>
+</div>
+
+@if (IsLoading)
+{
+    <p><em>Loading...</em></p>
+}
+else if (Error != null)
+{
+    <div class="alert alert-danger">@Error</div>
+}
+else if (ConversionResult != null)
+{
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Result</h5>
+            <p class="card-text fs-4">
+                @ConversionResult.OriginalAmount @ConversionResult.From = <strong>@ConversionResult.ConvertedAmount @ConversionResult.To</strong>
+            </p>
+            <p class="card-text"><small class="text-muted">As of @ConversionResult.Date</small></p>
+            <p class="card-text"><small class="text-muted">Extracted Description: @ConversionResult.Description</small></p>
+        </div>
+    </div>
+}
+
+@code {
+    private Dictionary<string, string>? Currencies;
+    private ConversionResult? ConversionResult;
+    private bool IsLoading;
+    private string? Error;
+
+    private decimal Amount { get; set; } = 1;
+    private string FromCurrency { get; set; } = "USD";
+    private string ToCurrency { get; set; } = "INR";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Currencies = await ConversionApi.GetCurrenciesAsync();
+        }
+        catch (Exception ex)
+        {
+            Error = $"Could not load currencies: {ex.Message}";
+        }
+    }
+
+    private async Task Convert()
+    {
+        IsLoading = true;
+        Error = null;
+        ConversionResult = null;
+
+        try
+        {
+            ConversionResult = await ConversionApi.ConvertAsync(FromCurrency, ToCurrency, Amount);
+        }
+        catch (Exception ex)
+        {
+            Error = $"Conversion failed: {ex.Message}";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+}
